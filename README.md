@@ -1,26 +1,36 @@
-### README for Pre-commit Hooks in Django Project
+# Pre-commit Hooks for Django Projects
 
-This README provides instructions for setting up and using pre-commit hooks in your Django project. These configurations include various tools such as `flake8`, `reorder-python-imports`, `setup-cfg-fmt`, `mypy`, `black`, `isort`, `bandit`, `prettier`, and `shellcheck` to enhance code quality and security.
+A ready-to-use `pre-commit` configuration for Django projects. It integrates linters, formatters, type checkers, and security scanners—including `flake8`, `black`, `isort`, `reorder-python-imports`, `setup-cfg-fmt`, `mypy`, `bandit`, `prettier`, and `shellcheck`—to keep code quality and security consistent across commits.
 
-### Prerequisites
+## Prerequisites
 
-Before getting started, ensure that the following tools are installed on your system:
+Ensure the following tools are installed on your system:
 
-- Python 3.x
-- pip
-- Node.js (for prettier)
-- shellcheck
+- Python 3.x & `pip`
+- Node.js & `npm` (for `prettier`)
+- `shellcheck`
 
-### Installing pre-commit
+## Installation & Setup
 
-First, install the pre-commit tool:
+### 1. Install `pre-commit`
+
 ```bash
 pip install pre-commit
 ```
 
-### Configuring pre-commit
+### 2. Install Local Tools
 
-Create a file named `.pre-commit-config.yaml` in the root of your project and add the following content:
+Install the required Python, Node.js, and system tools:
+
+```bash
+pip install flake8 reorder-python-imports setup-cfg-fmt mypy black isort bandit
+npm install --global prettier
+sudo apt-get install shellcheck   # On Debian/Ubuntu
+```
+
+### 3. Configure `.pre-commit-config.yaml`
+
+Create a `.pre-commit-config.yaml` file in the root directory of your Django project with the following content:
 
 ```yaml
 repos:
@@ -82,81 +92,58 @@ repos:
         files: \.sh$
 ```
 
-### Installing Local Tools
+### 4. Register the Git Hooks
 
-Install the required local tools:
-```bash
-pip install flake8 reorder-python-imports setup-cfg-fmt mypy black isort bandit
-npm install --global prettier
-sudo apt-get install shellcheck
-```
-
-### Installing pre-commit hooks
-
-After configuring the `.pre-commit-config.yaml` file, install the hooks:
 ```bash
 pre-commit install
 ```
 
-### Using pre-commit hooks
+## Usage
 
-Each time you add changes to the repository and commit, the pre-commit hooks will automatically run. If any hook detects issues, the commit will be halted, and you'll need to fix the issues before committing again.
+Once installed, the hooks run automatically on every `git commit`. If any hook reports an issue, the commit is blocked until the issue is resolved.
 
 ```bash
 git add .
 git commit -m "Your commit message"
 ```
 
-### Skipping pre-commit hooks
+### Run Manually on All Files
 
-If you need to commit or push without running pre-commit hooks, use the `--no-verify` option:
+To check all files in the repository without making a commit:
+
 ```bash
-git commit --no-verify -m "Your commit message"
-git push --no-verify origin your-branch-name
+pre-commit run --all-files
 ```
 
-### Updating pre-commit hooks
+## Skipping Hooks
 
-To update the pre-commit hooks to the latest versions, use the following command:
-```bash
-pre-commit autoupdate
-```
+### Skip a Specific Hook
 
-### Conclusion
-
-### Skipping a Specific Hook
-
-To skip the execution of a particular hook, such as `flake8`, you can include the `SKIP` option in your commit command:
+Use the `SKIP` environment variable to bypass a single hook for a commit:
 
 ```bash
 SKIP=flake8 git commit -m "Your commit message"
 ```
 
-This command tells Git to skip the `flake8` hook specifically for the current commit.
-
-### Running Pre-commit Hooks with Skip Option
-
-Alternatively, you can run all pre-commit hooks while skipping a specific one using the following command:
+Or skip a specific hook while running all others manually:
 
 ```bash
 pre-commit run --all-files --skip flake8
 ```
 
-This command executes all hooks configured in your `.pre-commit-config.yaml` file but skips the `flake8` hook.
+### Skip All Hooks
 
-### Example Usage
+To bypass all hooks temporarily:
 
-Here’s how you might use these commands in practice:
+```bash
+git commit --no-verify -m "Your commit message"
+git push --no-verify origin your-branch-name
+```
 
-1. **Committing with Skip Option**:
-   ```bash
-   git add .
-   SKIP=flake8 git commit -m "Your commit message"
-   ```
+## Updating Hooks
 
-2. **Running Pre-commit Hooks with Skip**:
-   ```bash
-   pre-commit run --all-files --skip flake8
-   ```
+If you add remote repositories to your `.pre-commit-config.yaml`, you can update them to their latest versions with:
 
-By including these options, you can selectively bypass specific pre-commit hooks temporarily, ensuring flexibility in your development workflow. Include this information in your README to guide other contributors on how to manage hooks effectively during commits.
+```bash
+pre-commit autoupdate
+```
